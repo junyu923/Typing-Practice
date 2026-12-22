@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无提示打字 · 英文盲打练习</title>
+<style>
+:root{--ink:#182237;--muted:#8590a3;--line:#e2e7ef;--blue:#2f7cf6;--red:#ef5b67;--green:#31b985;--bg:#f6f8fb}
+*{box-sizing:border-box}html{min-width:320px}body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(circle at 10% 15%,#eaf2ff 0,transparent 25rem),var(--bg);font-family:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit}button{cursor:pointer}.shell{min-height:100vh;display:flex;flex-direction:column}
+header{height:72px;padding:0 clamp(18px,4vw,60px);display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:#ffffffeb;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750}.logo{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;color:var(--blue);background:#eaf2ff}.logo svg{width:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.brand small{display:block;margin-top:3px;color:var(--muted);font-size:10px;font-weight:500}
+.progress{width:min(32vw,380px);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:11px;color:var(--muted);font-size:11px}.track{height:5px;border-radius:99px;background:#e8ecf3;overflow:hidden}.track i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--blue),#72aaff);transition:.2s}.progress b{min-width:34px;text-align:right}
+.actions{display:flex;gap:8px}.btn{height:40px;padding:0 14px;border:1px solid var(--line);border-radius:12px;color:#566176;background:#fff;font-size:12px;font-weight:650;transition:.15s}.btn:hover{color:var(--blue);border-color:#c9d4e4}.icon-btn{width:40px;padding:0}
+main{flex:1}.wrap{width:min(1180px,calc(100% - 36px));margin:auto;padding:52px 0 36px}.intro{display:flex;align-items:end;justify-content:space-between;gap:30px}.eyebrow{margin:0 0 9px;color:#97a2b4;font-size:10px;font-weight:750;letter-spacing:.18em}h1{margin:0;font-size:clamp(29px,3vw,42px);line-height:1.15;letter-spacing:-.035em}.picker{min-width:230px}.picker label{display:block;margin:0 0 6px;color:var(--muted);font-size:10px;font-weight:650}.picker select{width:100%;height:46px;padding:0 38px 0 14px;appearance:none;border:1px solid var(--line);border-radius:13px;color:#354056;background:#fff;font-size:13px;font-weight:650;box-shadow:0 6px 22px #243b5810}
+.stats{margin-top:28px;padding:15px 22px;display:flex;align-items:center;gap:clamp(15px,3vw,40px);border:1px solid var(--line);border-radius:16px;background:#ffffffb8;overflow:auto}.stat{min-width:88px;display:flex;flex-direction:column;gap:2px}.stat span{color:var(--muted);font-size:10px}.stat strong{font-size:20px;font-variant-numeric:tabular-nums}.stat small{color:var(--muted);font-size:10px}.sep{width:1px;height:29px;flex:0 0 auto;background:var(--line)}
+.stage{min-height:215px;padding:48px 15px 26px;display:flex;flex-direction:column;align-items:center;justify-content:center}.rail{min-height:88px;display:flex;justify-content:center;align-items:center;gap:clamp(7px,1.1vw,14px)}.letter{width:clamp(54px,6.5vw,74px);height:clamp(62px,7vw,78px);position:relative;display:grid;place-items:center;flex:0 0 auto;border:1px solid var(--line);border-radius:13px;color:#788295;background:#ffffffd4;box-shadow:0 5px 18px #24385809;font-size:clamp(23px,2.4vw,30px);transition:.17s}.letter:after{height:3px;position:absolute;right:12px;bottom:-9px;left:12px;border-radius:99px;background:transparent;content:""}.letter.current{color:#202b40;border-color:#abc9fb;background:#fff;box-shadow:0 12px 28px #2f7cf622;transform:translateY(-3px)}.letter.current:after{background:var(--blue)}.letter.done{color:#9aafa6;border-color:#d6eee5;background:#fbfffd}.letter.done:after{background:#7acaa9}.letter.bad{border-color:#f09ba3;color:var(--red);background:#fff1f2;animation:shake .25s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hint{min-height:18px;margin:23px 0 0;color:#929cac;font-size:11px;text-align:center}kbd{padding:3px 7px;border:1px solid #d9e0eb;border-bottom-width:2px;border-radius:6px;color:#4c586e;background:#fff;font:700 11px/1.2 inherit}
+.board{padding:16px 20px 8px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:linear-gradient(#fff,#fafbfd);box-shadow:0 22px 65px #24385816}.board-head{display:flex;justify-content:space-between;color:#929cac;font-size:10px}.board-head p{margin:0}.board-head i{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:var(--blue)}
+.keys{width:min(790px,92%);position:absolute;z-index:2;top:38px;left:50%;display:flex;flex-direction:column;gap:7px;transform:translateX(-50%)}.row{display:flex;justify-content:center;gap:6px}.key{width:clamp(36px,5vw,53px);height:clamp(39px,4.5vw,49px);position:relative;display:grid;place-items:center;border:1px solid #dce2eb;border-bottom-color:#cbd2de;border-radius:8px;color:#7e899a;background:linear-gradient(#fff,#f8fafc);box-shadow:0 2px 0 #d6dde7,0 5px 10px #293b5010;font-size:13px;font-weight:650;user-select:none;transition:.1s}.key:hover{color:#435068}.key.space{width:clamp(170px,26vw,280px)}.key.target{z-index:3;color:#fff;border-color:var(--blue);background:linear-gradient(#5295fb,var(--blue));box-shadow:0 2px 0 #1d61d0,0 0 0 7px #2f7cf625,0 12px 25px #2f7cf644;transform:translateY(-2px) scale(1.045)}.key.ok{color:#16835e;background:#eafaf4}.key.err{color:#fff;background:var(--red)}.key.f-key:before,.key.j-key:before{width:4px;height:4px;position:absolute;bottom:6px;left:50%;border-radius:50%;background:#9ba5b5;content:"";transform:translateX(-50%)}.key.target:before{background:#fff}
+.board-area{height:365px;position:relative;margin-top:8px}.hands{width:min(950px,100%);height:325px;position:absolute;z-index:3;bottom:-12px;left:50%;overflow:visible;pointer-events:none;transform:translateX(-50%)}.hand{fill:#fff9;stroke:#a9b2c0;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.finger{fill:none;stroke:var(--blue);stroke-width:9;opacity:0;transition:.15s;filter:drop-shadow(0 0 6px #2f7cf6)}.finger.on{opacity:1}
+.coach{width:330px;padding:11px 38px 11px 12px;position:fixed;right:20px;bottom:20px;z-index:30;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:17px;background:#fffffff0;box-shadow:0 15px 42px #293b5824;backdrop-filter:blur(14px)}.coach.hide{display:none}.avatar{width:48px;height:48px;flex:0 0 auto;border-radius:15px;background:linear-gradient(145deg,#77aeff,#4388f5);box-shadow:inset 0 -5px 0 #2f75df}.avatar:before{display:block;width:29px;height:18px;margin:14px auto 0;border-radius:8px;background:#183956;box-shadow:inset 0 0 0 3px #89d9f7;content:""}.coach strong{display:block;font-size:12px}.coach p{margin:3px 0 0;color:var(--muted);font-size:10px;line-height:1.45}.coach button{position:absolute;top:7px;right:8px;border:0;color:#a3acba;background:none;font-size:18px}
+footer{width:min(1180px,calc(100% - 36px));margin:auto;padding:0 0 28px;display:flex;justify-content:space-between;color:#98a2b1;font-size:10px}
+.modal{position:fixed;z-index:100;inset:0;padding:20px;display:grid;place-items:center;visibility:hidden;opacity:0;background:#1b263947;backdrop-filter:blur(9px);transition:.2s}.modal.open{visibility:visible;opacity:1}.card{width:min(450px,100%);padding:34px;border-radius:24px;background:#fff;box-shadow:0 30px 90px #1c2a443d;text-align:center;transform:translateY(12px);transition:.2s}.modal.open .card{transform:none}.check{width:62px;height:62px;margin:0 auto 17px;display:grid;place-items:center;border-radius:18px;color:var(--green);background:#ebfaf5;font-size:31px}.card h2{margin:0;font-size:25px}.card>p:not(.eyebrow){color:var(--muted);font-size:12px}.final{margin:20px 0;padding:15px 5px;display:grid;grid-template-columns:repeat(3,1fr);border-radius:14px;background:#f8fafc}.final div+div{border-left:1px solid var(--line)}.final span,.final strong{display:block}.final span{color:var(--muted);font-size:10px;margin-bottom:4px}.final strong{font-size:15px}.modal-btns{display:grid;grid-template-columns:1fr 1.2fr;gap:9px}.primary{height:44px;border:0;border-radius:12px;color:#fff;background:var(--blue);font-weight:700;box-shadow:0 8px 20px #2f7cf63b}
+@media(max-width:760px){header{height:64px}.progress{display:none}.brand small{display:none}.wrap{padding-top:30px}.intro{align-items:stretch;flex-direction:column;gap:20px}.picker{min-width:0}.stage{padding-top:35px;overflow:hidden}.rail{width:100%}.letter{width:51px;height:58px;font-size:22px}.letter:nth-child(n+7){display:none}.board{padding:12px 4px 3px}.board-head{padding:0 9px}.board-head p{display:none}.board-area{height:250px}.keys{width:98%;top:20px;gap:4px}.row{gap:3px}.key{width:clamp(25px,8vw,40px);height:34px;border-radius:6px;font-size:10px}.key.space{width:140px}.hands{width:620px;height:230px}.coach{display:none}footer{flex-direction:column;gap:6px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="brand"><span class="logo"><svg viewBox="0 0 36 36"><rect x="4" y="6" width="28" height="23" rx="6"/><path d="M10 13h3m4 0h3m4 0h3M10 19h3m4 0h3m4 0h3M10 24h16"/></svg></span><span>无提示打字<small>专注每一次落指</small></span></div>
+  <div class="progress"><span id="lessonName">课程 01 · 基准键</span><div class="track"><i id="bar"></i></div><b id="percent">0%</b></div>
+  <div class="actions"><button class="btn icon-btn" id="sound" aria-label="按键声音" aria-pressed="true">🔊</button><button class="btn" id="reset">↻ 重新开始</button></div>
+</header>
+<main><div class="wrap">
+  <div class="intro"><div><p class="eyebrow">FOCUS · RHYTHM · ACCURACY</p><h1>把视线留在屏幕上</h1></div><div class="picker"><label for="lesson">选择练习</label><select id="lesson"><option value="home">01 · 基准键 F J</option><option value="homeFull">02 · 基准键扩展</option><option value="top">03 · 上排字母</option><option value="bottom">04 · 下排字母</option><option value="mixed">05 · 综合混合</option></select></div></div>
+  <div class="stats">
+    <div class="stat"><span>准确率</span><strong id="accuracy">100<small>%</small></strong></div><i class="sep"></i>
+    <div class="stat"><span>速度</span><strong id="wpm">0<small> WPM</small></strong></div><i class="sep"></i>
+    <div class="stat"><span>用时</span><strong id="time">00:00</strong></div><i class="sep"></i>
+    <div class="stat"><span>最佳成绩</span><strong id="best">--</strong></div>
+  </div>
+  <section class="stage"><div class="rail" id="rail"></div><p class="hint" id="hint"></p></section>
+  <section class="board">
+    <div class="board-head"><span>白色键盘 · 手指引导</span><p><i></i>蓝色键为下一个目标</p></div>
+    <div class="board-area">
+      <div class="keys" id="keys"></div>
+      <svg class="hands" viewBox="0 0 950 325" aria-hidden="true">
+        <g>
+          <path class="hand" d="M100 320c0-45 15-80 39-103l5-116c1-10 15-10 16 0l4 67 13-112c2-12 19-12 20 0l3 105 11-119c2-12 19-11 20 1l1 117 15-83c3-12 21-10 21 3l-9 147c-3 40-21 70-47 104"/>
+          <path class="finger" data-h="left" data-f="pinky" d="M144 101c5 39 5 75 0 105"/>
+          <path class="finger" data-h="left" data-f="ring" d="M176 56c-1 46 2 94 5 143"/>
+          <path class="finger" data-h="left" data-f="middle" d="M210 52c0 51 2 101 3 150"/>
+          <path class="finger" data-h="left" data-f="index" d="M252 67c-2 46-9 93-18 138"/>
+          <path class="finger" data-h="left" data-f="thumb" d="M181 267c19-20 37-38 56-54"/>
+        </g>
+        <g>
+          <path class="hand" d="M850 320c0-45-15-80-39-103l-5-116c-1-10-15-10-16 0l-4 67-13-112c-2-12-19-12-20 0l-3 105-11-119c-2-12-19-11-20 1l-1 117-15-83c-3-12-21-10-21 3l9 147c3 40 21 70 47 104"/>
+          <path class="finger" data-h="right" data-f="pinky" d="M806 101c-5 39-5 75 0 105"/>
+          <path class="finger" data-h="right" data-f="ring" d="M774 56c1 46-2 94-5 143"/>
+          <path class="finger" data-h="right" data-f="middle" d="M740 52c0 51-2 101-3 150"/>
+          <path class="finger" data-h="right" data-f="index" d="M698 67c2 46 9 93 18 138"/>
+          <path class="finger" data-h="right" data-f="thumb" d="M769 267c-19-20-37-38-56-54"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+</div></main>
+<footer><span>练习进度会自动保存在当前浏览器中</span><span><kbd>Tab</kbd> 切换课程 · <kbd>Esc</kbd> 重新开始</span></footer>
+</div>
+<aside class="coach" id="coach"><div class="avatar"></div><div><strong id="coachTitle">食指放回 F 和 J</strong><p id="coachText">两个小凸点会帮你找到位置，其余手指自然弯曲。</p></div><button id="closeCoach">×</button></aside>
+<div class="modal" id="modal"><div class="card"><div class="check">✓</div><p class="eyebrow">LESSON COMPLETE</p><h2>这一组完成了</h2><p>节奏很稳。休息一下，再继续下一组练习。</p><div class="final"><div><span>准确率</span><strong id="fAccuracy">100%</strong></div><div><span>速度</span><strong id="fWpm">0 WPM</strong></div><div><span>用时</span><strong id="fTime">00:00</strong></div></div><div class="modal-btns"><button class="btn" id="again">再练一次</button><button class="primary" id="next">下一组练习</button></div></div></div>
+<script>
+const lessons={
+ home:{label:"课程 01 · 基准键",text:"ffff jjjj ffff jjjj ffjj ffjj fjfj jfjf ffjj ffjj",title:"食指放回 F 和 J",coach:"两个小凸点会帮你找到位置，其余手指自然弯曲。"},
+ homeFull:{label:"课程 02 · 基准键扩展",text:"dddd kkkk ssss llll dfjk kl;d ddkk ssll dfjk l;ks fdjl skdl fdsa jkl;",title:"拇指轻搭在空格上",coach:"中指负责 D、K，无名指负责 S、L，手腕保持稳定。"},
+ top:{label:"课程 03 · 上排字母",text:"qqqq wwww eeee rrrr tttt yyyy uuuu iiii oooo pppp qwer tyui opqw erui tyop",title:"手指向上伸，手掌不动",coach:"敲完上排键后，让手指自然回到基准键位。"},
+ bottom:{label:"课程 04 · 下排字母",text:"zzzz xxxx cccc vvvv bbbb nnnn mmmm zxcv bnmz xcvb nmzx cvbn mzxv",title:"向下轻触，不要折手腕",coach:"下排由手指自然下伸完成，前臂不需要跟着移动。"},
+ mixed:{label:"课程 05 · 综合混合",text:"the quick brown fox jumps over a lazy dog pack my box with five dozen liquor jugs",title:"保持节奏，不要抢速度",coach:"准确比速度更重要。连续正确时，速度会自然提升。"}
+};
+const fingerMap={q:["left","pinky"],a:["left","pinky"],z:["left","pinky"],w:["left","ring"],s:["left","ring"],x:["left","ring"],e:["left","middle"],d:["left","middle"],c:["left","middle"],r:["left","index"],f:["left","index"],v:["left","index"],t:["left","index"],g:["left","index"],b:["left","index"],y:["right","index"],h:["right","index"],n:["right","index"],u:["right","index"],j:["right","index"],m:["right","index"],i:["right","middle"],k:["right","middle"],o:["right","ring"],l:["right","ring"],p:["right","pinky"]};
+const rows=["qwertyuiop","asdfghjkl","zxcvbnm"," "];
+const $=s=>document.querySelector(s);
+const state={key:"home",seq:"",i:0,errors:0,keys:0,start:null,seconds:0,timer:null,sound:true,done:false};
+let saved={};try{saved=JSON.parse(localStorage.getItem("typing.v1")||"{}")}catch(e){}
+function buildKeys(){rows.forEach((row,y)=>{const div=document.createElement("div");div.className="row";[...row].forEach(ch=>{const b=document.createElement("button");b.type="button";b.className="key"+(ch===" "?" space":"")+(ch==="f"?" f-key":"")+(ch==="j"?" j-key":"");b.dataset.key=ch;b.textContent=ch===" "?"空格":ch;if(ch!==" ")b.onclick=()=>input(ch);else b.onclick=()=>input(" ");div.appendChild(b)});$("#keys").appendChild(div)})}
+function load(key){state.key=key;state.seq=lessons[key].text;state.i=0;state.errors=0;state.keys=0;state.start=null;state.seconds=0;state.done=false;clearInterval(state.timer);state.timer=null;$("#lesson").value=key;$("#lessonName").textContent=lessons[key].label;$("#coachTitle").textContent=lessons[key].title;$("#coachText").textContent=lessons[key].coach;$("#coach").classList.remove("hide");$("#modal").classList.remove("open");show();showBest()}
+function show(){const n=state.seq.length,i=Math.min(state.i,n-1),start=Math.max(0,Math.min(i-4,n-9)),rail=$("#rail");rail.innerHTML="";for(let x=start;x<Math.min(n,start+9);x++){const d=document.createElement("div");d.className="letter"+(x<state.i?" done":"")+(x===state.i&&state.i<n?" current":"");d.textContent=state.seq[x]===" "?"·":state.seq[x];rail.appendChild(d)}
+ $("#hint").innerHTML=state.i>=n?"本组练习已完成":(!state.start?`按下键盘上的 <kbd>${state.seq[state.i]===" "?"空格":state.seq[state.i].toUpperCase()}</kbd> 开始练习`:"视线留在字母卡片上，让手指自己找到键位");updateStats();const p=Math.round(Math.min(state.i,n)/n*100);$("#bar").style.width=p+"%";$("#percent").textContent=p+"%";document.querySelectorAll(".key.target,.key.ok,.key.err").forEach(k=>k.classList.remove("target","ok","err"));document.querySelectorAll(".finger.on").forEach(f=>f.classList.remove("on"));if(state.i<n){const ch=state.seq[state.i],k=document.querySelector(`.key[data-key="${ch}"]`);if(k)k.classList.add("target");const m=fingerMap[ch];if(m){const f=document.querySelector(`.finger[data-h="${m[0]}"][data-f="${m[1]}"]`);if(f)f.classList.add("on")}}}
+function updateStats(){const accuracy=state.keys?Math.round((state.keys-state.errors)/state.keys*100):100,minutes=Math.max(state.seconds/60,1/60),wpm=state.start&&state.i?Math.round((state.i/5)/minutes):0;$("#accuracy").innerHTML=accuracy+'<small>%</small>';$("#wpm").innerHTML=wpm+'<small> WPM</small>';$("#time").textContent=fmt(state.seconds)}
+function input(ch){if(state.done||state.i>=state.seq.length)return;if(!state.start)startClock();state.keys++;const key=document.querySelector(`.key[data-key="${ch}"]`);if(ch===state.seq[state.i]){beep(false);state.i++;flash(key,"ok");show();if(state.i>=state.seq.length)finish()}else{state.errors++;beep(true);flash(key,"err");const card=document.querySelector(".letter.current");if(card){card.classList.remove("bad");void card.offsetWidth;card.classList.add("bad")}updateStats()}}
+function flash(k,c){if(!k)return;k.classList.remove("target","ok","err");k.classList.add(c);setTimeout(()=>{k.classList.remove(c);if(!state.done)show()},160)}
+function startClock(){state.start=Date.now();state.timer=setInterval(()=>{state.seconds=Math.floor((Date.now()-state.start)/1000);updateStats()},250)}
+function finish(){clearInterval(state.timer);state.seconds=Math.max(1,Math.floor((Date.now()-state.start)/1000));state.done=true;updateStats();const a=Math.round((state.keys-state.errors)/Math.max(state.keys,1)*100),w=Math.max(1,Math.round((state.seq.length/5/state.seconds)*60));$("#fAccuracy").textContent=a+"%";$("#fWpm").textContent=w+" WPM";$("#fTime").textContent=fmt(state.seconds);const bests=saved.bests||{};if(!bests[state.key]||w>bests[state.key].wpm){bests[state.key]={wpm:w,accuracy:a};saved.bests=bests;save()}showBest();$("#modal").classList.add("open")}
+function showBest(){const b=saved.bests&&saved.bests[state.key];$("#best").textContent=b?b.wpm+" WPM":"--"}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function save(){try{localStorage.setItem("typing.v1",JSON.stringify(saved))}catch(e){}}
+function beep(error){if(!state.sound)return;try{state.audio||=new(window.AudioContext||window.webkitAudioContext)();const c=state.audio,o=c.createOscillator(),g=c.createGain();o.type=error?"sawtooth":"sine";o.frequency.value=error?140:520;g.gain.setValueAtTime(.035,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.07);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.08)}catch(e){}}
+$("#lesson").onchange=e=>load(e.target.value);$("#reset").onclick=()=>load(state.key);$("#again").onclick=()=>load(state.key);$("#next").onclick=()=>{const a=Object.keys(lessons);load(a[(a.indexOf(state.key)+1)%a.length])};$("#closeCoach").onclick=()=>$("#coach").classList.add("hide");$("#sound").onclick=e=>{state.sound=!state.sound;e.currentTarget.textContent=state.sound?"🔊":"🔇";e.currentTarget.setAttribute("aria-pressed",state.sound);saved.sound=state.sound;save();if(state.sound)beep(false)};
+addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();load(state.key)}else if(e.key==="Tab"){e.preventDefault();$("#next").click()}else if(e.code==="Space"){e.preventDefault();input(" ")}else if(/^[a-z]$/i.test(e.key)&&!e.ctrlKey&&!e.metaKey){e.preventDefault();input(e.key.toLowerCase())}});
+state.sound=saved.sound!==false;$("#sound").textContent=state.sound?"🔊":"🔇";buildKeys();load("home");
+</script>
+</body>
+</html>
